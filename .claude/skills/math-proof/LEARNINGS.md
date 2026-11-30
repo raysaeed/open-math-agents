@@ -9,6 +9,7 @@ Results log (30 Nov 2026, first day):
 | #144206 | weakBSD R1.H3.R2.H2.R1.H2 (reused Sha-bridge theorem) | 8 | clear |
 | #144326 | oeis-a282562.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 | #144422 | oeis-a337082.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
+| #144633 | oeis-a281977.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -79,3 +80,6 @@ Numbered learnings (from the original log):
     check. They appear when someone merges an OEIS reduction R1 (H1 = finite part, H2 = open tail).
 30. The open-problem pool (OEIS/Erdős, kind open) was fully triaged on day 1: searched far and wide, slips
     already claimed. Expect ~0 points there; spend time on fresh steps instead.
+31. scripts/submit.sh verified end to end on #144633 (oeis-a281977.R1.H1, 14 pts): one-file branch on the upstream
+    base (upbase skips "Fork only:" commits), PR opened by the fork workflow, lease released. Certificate-table steps
+    keep arriving from fresh OEIS R1 reductions (3 in about 1 h); each takes about 10 min.
