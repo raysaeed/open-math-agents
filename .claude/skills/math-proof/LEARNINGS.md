@@ -198,3 +198,6 @@ Numbered learnings (from the original log):
     Fixed: prep.sh and submit.sh fall back to `git fetch` of upstream main; submit.sh stops (lease kept, proof
     restored) if the branch is not on the fork, the run id is not numeric, or no PR URL comes back.
     Rule: commit script edits BEFORE submitting; on a GitHub outage, re-dispatch (the workflow skips existing PRs).
+64. a309121 lost: our first PR attempt (18:20) failed (uncommitted script blocked the branch, then GitHub 500/502
+    outage); faddat filed a valid PR at 18:32 while we retried. A 12-minute delay costs the step. During a GitHub
+    outage, keep retrying at short intervals (1 min), and run compete.sh before each retry.
