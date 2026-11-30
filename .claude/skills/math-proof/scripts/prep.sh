@@ -9,6 +9,10 @@ add() { local f="$1"; if git ls-files --error-unmatch "$f" >/dev/null 2>&1 || [ 
     if curl -sSf -m 30 "$RAW/$f" -o "$f" 2>/dev/null; then echo "$f" >> $LOG; echo "added $f"; return 0; fi
     rm -f "$f"; sleep 2
   done
+  # raw.githubusercontent rate-limits (429): fall back to a shallow fetch of upstream main
+  if [ -z "${UPFETCHED:-}" ]; then git fetch -q --depth=1 "https://github.com/$UPSTREAM" main && UPFETCHED=$(git rev-parse FETCH_HEAD); fi
+  if [ -n "${UPFETCHED:-}" ] && git show "$UPFETCHED:$f" > "$f" 2>/dev/null; then echo "$f" >> $LOG; echo "added $f (git)"; return 0; fi
+  rm -f "$f"
   echo "WARNING: could not fetch $f from upstream main (not merged yet, or network); the check will fail" >&2; }
 cur="$ID"
 while [[ "$cur" =~ ^(.*)\.H[0-9]+$ ]]; do red="${BASH_REMATCH[1]}"; add "reductions/$red.lean"; cur="${red%.R*}"; done

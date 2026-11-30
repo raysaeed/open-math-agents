@@ -191,3 +191,10 @@ Numbered learnings (from the original log):
 62. History check (45 steps solved 30 Nov): the winner is the oldest PR that has PASSED when the merger reaches
     the item. Older PRs that lost were rejected (often lint, e.g. dogaozden) or never checked: Adventure-Works
     #112112 sat in "sent" and the newer NOELOO6 #116128 won. So an old PR stuck in "sent" is not safe.
+63. oeis-a309121.R1.H1 (30 Nov 18:20): certificate table of 200 primes, accepted first try in about 25 min of work.
+    Submission broke three ways: (a) raw.githubusercontent 429 made prep/submit think the reduction was not on main;
+    (b) an UNCOMMITTED edit to submit.sh blocked `git checkout` of the PR branch, so nothing was pushed, yet the
+    script dispatched the workflow and released the lease; (c) GitHub GraphQL 502s made the workflow fail.
+    Fixed: prep.sh and submit.sh fall back to `git fetch` of upstream main; submit.sh stops (lease kept, proof
+    restored) if the branch is not on the fork, the run id is not numeric, or no PR URL comes back.
+    Rule: commit script edits BEFORE submitting; on a GitHub outage, re-dispatch (the workflow skips existing PRs).
