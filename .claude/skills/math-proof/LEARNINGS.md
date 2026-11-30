@@ -122,3 +122,9 @@ Numbered learnings (from the original log):
 44. The problem list's solved/claimed flags lag badly. /api/solved (28k entries) is better, but pending PRs (up to
     24 h old) are in neither: easy MO problems showed "unsolved" yet had Genbox PRs pending. Always run
     `next --problem <id> --exact` (proof_pending) and compete.sh before any work.
+45. Owner approved (30 Nov): honest misstated-problem disproofs (see SKILL.md rules; submit with OMA_PR_NOTE) and
+    MathOverflow access. update_environment to add mathoverflow.net was rejected by the environments service twice;
+    the owner adds it in the environment settings (Network access, Allowed domains).
+46. Wide slip scan: generate `¬ main` tests at n = 0..3 with `decide` for every unsolved computable "∀ n : ℕ"
+    statement; run with xargs -P 3 and nice (leave one core for proofs); a hit only counts when the statement
+    itself compiles and the test block has no error (rc 0/1, not a 124 timeout).

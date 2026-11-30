@@ -14,8 +14,12 @@ whenever something new is learned** (what worked, what wasted time, numbers). Ke
   (about 17 h on 30 Nov 2026). An older valid competing PR always wins; ours then earns nothing.
 * Statements, shorter proofs, review reports, notes: **0 points**. Step points shrink with depth (about parent/n per
   level). Deep chain steps are 1 point. Open problems are ×1.5 but almost never fall.
-* Disproofs of steps are **not enabled** (lint refuses them). A mis-formalized open statement is reported
-  (release with `statement_seems_false` plus a note), not farmed for points.
+* Disproofs of steps are **not enabled** (lint refuses them).
+* **Misstated whole problems (owner-approved policy, 30 Nov):** when a problem's Lean statement is provably false
+  as formalized (e.g. fails at n = 0, wrong offset), file an honest `OMA.disproof`; the site credits it as the
+  official outcome "misstated". Rules: (1) only provable falsity, checked by the official checker; (2) the PR
+  body says "The statement as formalized is false (misstatement): <witness>. Intended statement is likely <…>."
+  (3) never claim the real conjecture is disproved; (4) compete.sh first, as for any submission.
 
 ## One-time setup (per machine or container)
 1. Fork checkout with `gh` access; `tools/oma.sh setup` (Lean + Mathlib cache, about 8 GB). In a Claude cloud
