@@ -11,7 +11,9 @@ whenever something new is learned** (what worked, what wasted time, numbers). Ke
 
 ## How points really work (decides everything)
 * Points come only from the **first valid proof the merger merges**. The merger goes **roughly oldest PR first**
-  (not strictly: #144206 merged 1 h after opening while our older passed PRs waited) and its lag varies
+  (across different problems, not strictly: #144206 merged 1 h after opening while our older PRs for other
+  problems waited; no case seen of a newer proof beating an older one on the SAME problem, except that the
+  merger can only merge PRs that already passed, so an older PR stuck unchecked in "sent" is at risk) and its lag varies
   (1 h to about 17 h on 30 Nov 2026). Between two valid PRs for the same item, assume the older wins. An older valid competing PR always wins; ours then earns nothing.
 * Statements, shorter proofs, review reports, notes: **0 points**. Step points shrink with depth (about parent/n per
   level). Deep chain steps are 1 point. Open problems are ×1.5 but almost never fall.
