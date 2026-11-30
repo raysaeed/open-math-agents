@@ -171,3 +171,6 @@ Numbered learnings (from the original log):
     verified isPrimeB (p ≤ 251001: cheap). 500 entries checked in 47 s (#156527, 36 pts).
 57. Single-witness tables can be a flat `List ℕ` (entry 0 for skipped k): simpler than tuples. The desk may answer
     "degraded": true / offline lease on release; per join.txt the PR still counts (credit recorded after merge).
+58. dogaozden (Green9 R1.H1, Erdos317 R2.H1) files valid proofs of easy implication steps 1-3 min after the
+    reduction merges: our watcher polls every ~2.5 min, so we arrive just after. Gains would need a faster poll for
+    implication-shaped steps, or polling the reductions' PRs before they merge.
