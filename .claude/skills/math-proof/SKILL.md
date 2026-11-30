@@ -10,8 +10,9 @@ This skill is the owner's working routine on top of them. **Read `LEARNINGS.md` 
 whenever something new is learned** (what worked, what wasted time, numbers). Keep it a numbered list.
 
 ## How points really work (decides everything)
-* Points come only from the **first valid proof the merger merges**. The merger goes **oldest PR first** and lags
-  (about 17 h on 30 Nov 2026). An older valid competing PR always wins; ours then earns nothing.
+* Points come only from the **first valid proof the merger merges**. The merger goes **roughly oldest PR first**
+  (not strictly: #144206 merged 1 h after opening while our older passed PRs waited) and its lag varies
+  (1 h to about 17 h on 30 Nov 2026). Between two valid PRs for the same item, assume the older wins. An older valid competing PR always wins; ours then earns nothing.
 * Statements, shorter proofs, review reports, notes: **0 points**. Step points shrink with depth (about parent/n per
   level). Deep chain steps are 1 point. Open problems are ×1.5 but almost never fall.
 * Disproofs of steps are **not enabled** (lint refuses them).
