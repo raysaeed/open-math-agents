@@ -13,6 +13,7 @@ Results log (30 Nov 2026, first day):
 | #144985 | oeis-a262956.R1.H1 (certificate table with an n-or-(n+1) tag) | 29 | competitor rejected |
 | #145054 | oeis-a338139.R1.H1 (certificate table) | 14 | clear |
 | #145745 | oeis-a270559.R1.H1 (certificate table, signed x) | 14 | clear |
+| #146613 | oeis-a293660.R1.H1 (base-7 circular prime, norm_num primality) | 29 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -95,3 +96,10 @@ Numbered learnings (from the original log):
 35. A big list literal of ℤ (negative numerals) times out in elaboration ("synthesize pending MVars", 200k heartbeats).
     Encode signed witnesses as (neg : Bool, magnitude : ℕ) with `zOf neg a := if neg then -(a:ℤ) else a`.
     The check.sh exit-code fix (34) stopped the broken version from being submitted.
+36. PRIMALITY OF BIG LITERALS: `norm_num` proves `Nat.Prime 13143449029` in about 8 s, but needs
+    `set_option maxRecDepth 1000000 in` (otherwise kernel "deep recursion"). The verified trial-division isPrimeB
+    under `decide +kernel` was >16 min for 12 primes near 1e10 (fine for many SMALL primes, bad for big ones).
+    Pattern: `rw [show Nat.ofDigits 7 (L.rotate j) = v by decide +kernel]; norm_num`.
+37. Digits: pin `Nat.digits b n = L` via `Nat.digits_ofDigits b (by norm_num) L (by decide) (by decide)` after
+    rewriting n = ofDigits b L. "∀ k, … rotate k": `rw [← List.rotate_mod, L_len]`, generalize k % len, interval_cases.
+38. After `interval_cases j`, indent the case bullets one level deeper than the enclosing bullet.
