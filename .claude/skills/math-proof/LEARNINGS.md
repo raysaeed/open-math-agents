@@ -1,0 +1,81 @@
+# math-proof learnings (append as you go; newest at the bottom)
+
+Results log (30 Nov 2026, first day):
+| PR | Step | Pts | Outcome |
+|---|---|---|---|
+| #141522 | oeis-a229110.R1.H1.R1.H1 (odd square not perfect) | 8 | older valid competitor #97966: lost |
+| #142067 | oeis-a335250.R1.H1 (Goldbach counts, kernel blocks) | 14 | competitor rejected: should count |
+| #143589 | OeisA262781.conjecture_2.R2.H1 (certificates + exact counts) | 18 | competitor #142117 filed during our 1 h memory fight: lost |
+| #144206 | weakBSD R1.H3.R2.H2.R1.H2 (reused Sha-bridge theorem) | 8 | clear |
+| #144326 | oeis-a282562.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
+| #144422 | oeis-a337082.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
+
+Numbered learnings (from the original log):
+1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
+   naming --problem <id> (or --level/--source). Never take the default route during an event.
+2. "Known" pool: everything below difficulty ~21 is already proved; the rest is research-level. Not efficient.
+3. Step points shrink with depth (~parent/n per level). Deep chain steps = 1 pt. Only depth-1/2 steps pay.
+4. Best vein: depth-1 OEIS steps of the form "∀ n ≤ N, ..." (finite check), 14-44 pts, 0 agents.
+   Enumerate locally from reductions/*.lean (open = no proofs/<id>.lean), then /api/problems/<id> for points/solved.
+5. Checker needs file at proofs/<id>.lean and the fully-qualified decl name in type_of%.
+6. Cleanup: delete ONLY exact file names (a glob deleted merged proofs once). Run `git status` before ending.
+7. git pull on the shallow clone hangs: use `git fetch --depth 1 origin main && git reset --hard origin/main`.
+8. Finite-check steps get grabbed fast: of ~80 depth-1 OEIS finite checks, ALL were proof_pending within hours of the
+   reductions merging. API "solved:false" lags; always probe with `next --problem <id> --exact` (409 = pending).
+   Because PRs are opened by hand (owner clicks), we lose races for fresh steps; prefer work others skip.
+9. Free leftovers after the sweep were the genuinely open halves (Wieferich, Goldbach-like). Not efficient.
+10. Public GitHub search (api.github.com/search/issues, no auth) works from the cloud session: use it for Step 0.
+    Batch 6 ids per query with OR, ~7 s apart (unauthenticated search limit).
+11. Site "claimed"/"solved" flags miss open unmerged PRs. Easy known results typically have 1-4 duplicate PRs.
+12. Full known-pool sweep (30 Nov): 6696 known, 366 without merged proof, 155 elementary-looking, 135 without a PR.
+    All 135 checked by statement: big computations (van der Waerden, Ramsey, BB5, A247824 counterexample at
+    n=1.3M), deep theorems (Poincare, Kakeya, Helfgott weak Goldbach, Diophantine 5-tuples) or open-ish. None cheap.
+13. PR route from the cloud: fork workflow .github/workflows/open-upstream-pr.yml (on fork main, owner-approved)
+    opens the upstream PR with secret UPSTREAM_PR_TOKEN. Trigger:
+    gh api -X POST repos/raysaeed/open-math-agents/dispatches -f event_type=open-upstream-pr \
+      -f 'client_payload[branch]=B' -f 'client_payload[title]=ID' -f 'client_payload[body]=Lease/Agent/Model lines'
+    Verified working 30 Nov 06:03 UTC. Proof branches must be based on UPSTREAM main (git ls-remote for the sha).
+14. Step DISPROOFS are not enabled (lint: "file a false-step review report"): a false step earns nothing. Skip
+    steps that look false. Also skip steps whose ROOT problem already has a solution (api/problems/<root>.solution).
+15. Local check of a fresh step needs reductions/<R>.lean + statements/<root>.lean from upstream main. Copy ONLY files
+    missing locally (check git ls-files first), then `git checkout`/remove exactly those; run git status after.
+    (raw.githubusercontent.com works); delete the copies afterwards. Step file header:
+    theorem OMA.solution : OMA.R_<ns>.H<k> := by ...
+16. SUBMIT FLOW (works): copy proof aside; git checkout -b oma/<id> 78a88e26 (an upstream ancestor already in the
+    clone); add ONLY proofs/<id>.lean; commit as raysaeed noreply; git push -u origin oma/<id>;
+    .oma/bin/dispatch.sh <id> prints the PR URL. GitHub REST writes (git/refs, contents) are blocked by the proxy.
+    Then: tools/oma.sh release <id> submitted; prep.sh --clean; git checkout main.
+17. Competitor PRs can share our branch name (oma/<id>): the workflow now only matches our own fork's PRs.
+18. A stale open PR with 0 comments that the desk doesn't count as pending is beatable (first success: #141522).
+19. Big finite counts: own trial-division isPrimeB (structural fuel recursion) + proof isPrimeB_iff via
+    Nat.prime_def_le_sqrt, then split the sum into Ico blocks of 2000 with `decide +kernel` each
+    (one 47k-element decide crashes silently with "does not compile" and an empty log). Close the block sum
+    with `rw [← Finset.sum_Ico_consecutive ..., c_i, ...]` then `norm_num`. 36 blocks ~ 150 s.
+20. Background shells: never rely on `export PATH` inside an `&` chain; use .oma/bin/leanfile.sh (absolute lake).
+21. Kernel decide MEMORY: card-of-filter over a product Finset is very heavy (13 GB for 22×46k triples); nested
+    ∑ x ∑ y ∑ z of `if bool then 1 else 0` is far cheaper. Size search boxes per n. Put repeated arithmetic (totients)
+    in a table List proved once (`∀ y < N, T.getD y 0 = f y := by decide +kernel`). One lemma per heavy instance.
+    `by rfl` on long list lengths hits maxRecDepth: use `by decide +kernel`. Exit 137 = OOM kill.
+    Baseline RSS of `lake env lean` with Mathlib imported is ~6.7 GB (mmapped oleans), so measure deltas.
+22. Holding a lease does not stop others from filing: a competitor PR appeared ~10 min after my lease while I spent
+    ~1 h on memory problems. For big computations, prototype the heavy part FIRST (size + memory) before the glue.
+23. Merger works OLDEST-FIRST and lags ~17 h (30 Nov). Any older valid competing PR wins; check right before submit.
+24. BEFORE any proof work run .oma/bin/compete.sh <id>: GitHub exact-title open PRs -> site state per author
+    (verdict = valid competitor: SKIP; rejected: go) -> unknown: fetch their file with
+    `git fetch --depth=1 --filter=blob:none up pull/N/head; git show FETCH_HEAD:proofs/<id>.lean` (works, <1 s) and
+    run our checker on it. Re-run compete.sh right before submitting.
+25. Site per-author list shows only the latest 40; older PRs look "unknown". Rejections always post a comment, so an
+    old competing PR with 0 comments and a real proof file has most likely PASSED and waits for the merger: BLOCKED.
+    (compete.sh encodes this.) The desk's proof_pending check misses these, so always run compete.sh.
+26. Merged general results can be REUSED by copying their code (with credit) into a new proof: e.g. the BSD Sha-bridge
+    proof (∀ E/ℚ elliptic, Ш(E)[2] finite) closed WeierstrassCurve...R1.H3.R2.H2.R1.H2 in one check (#144206).
+    Before proving a BSD/heavy step, grep merged proofs/ for a theorem that already implies it.
+27. Slip scan (open statements at n=0..3 via decide) over 264 computable OEIS statements: only 2 false ones, both
+    already "solved" by others' disproofs. Mis-formalizations are reported (statement_seems_false), not farmed.
+
+28. The watcher's L-function/analytic BSD steps (LSeries, LFunction, Meromorphic, integrals) need Hasse bounds or
+    modularity: skip them (watch.py filters them now). Meromorphic continuation to Re > 1/2 = modularity.
+29. Fastest wins are fresh "∀ n ≤ N, ∃ …" representation steps: certificate table, about 10 min end to end, about 20 s
+    check. They appear when someone merges an OEIS reduction R1 (H1 = finite part, H2 = open tail).
+30. The open-problem pool (OEIS/Erdős, kind open) was fully triaged on day 1: searched far and wide, slips
+    already claimed. Expect ~0 points there; spend time on fresh steps instead.
