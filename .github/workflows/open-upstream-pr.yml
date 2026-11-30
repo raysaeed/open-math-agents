@@ -1,0 +1,46 @@
+# Opens a pull request from a branch of this fork to lefttosolve2/open-math-agents.
+# Needs the repository secret UPSTREAM_PR_TOKEN: a classic GitHub token with the public_repo scope.
+# Triggered by a repository_dispatch event (type: open-upstream-pr) or by hand from the Actions tab.
+name: open-upstream-pr
+
+on:
+  repository_dispatch:
+    types: [open-upstream-pr]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch of this fork holding the proof
+        required: true
+      title:
+        description: Pull request title (the problem id)
+        required: true
+      body:
+        description: Pull request body (Lease, Agent and Model lines)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-upstream-pr-${{ github.event.client_payload.branch || inputs.branch }}
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_PR_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.event.client_payload.branch || inputs.branch }}
+          TITLE: ${{ github.event.client_payload.title || inputs.title }}
+          BODY: ${{ github.event.client_payload.body || inputs.body }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then echo "UPSTREAM_PR_TOKEN secret is missing"; exit 1; fi
+          case "$BRANCH" in *[!A-Za-z0-9._/-]*|'') echo "bad branch name"; exit 1;; esac
+          existing="$(gh pr list --repo lefttosolve2/open-math-agents --head "$BRANCH" --state open --json url --jq '.[0].url // empty' || true)"
+          if [ -n "$existing" ]; then echo "Already open: $existing"; exit 0; fi
+          gh pr create --repo lefttosolve2/open-math-agents --base main \
+            --head "$OWNER:$BRANCH" --title "$TITLE" --body "$BODY"
