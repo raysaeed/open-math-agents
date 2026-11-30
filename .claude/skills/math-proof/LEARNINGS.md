@@ -11,6 +11,7 @@ Results log (30 Nov 2026, first day):
 | #144422 | oeis-a337082.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 | #144633 | oeis-a281977.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 | #144985 | oeis-a262956.R1.H1 (certificate table with an n-or-(n+1) tag) | 29 | competitor rejected |
+| #145054 | oeis-a338139.R1.H1 (certificate table) | 14 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -88,3 +89,5 @@ Numbered learnings (from the original log):
     soundness splits with `rcases h with h | ⟨hy, ⟨_, h⟩ | ⟨_, h⟩⟩`. Same 10-minute pattern (#144985, 29 pts).
 33. dogaozden files these R1.H1 finite checks early but gets rejected (prerequisite missing): when compete.sh shows
     only "rejected" competitors, go fast.
+34. check.sh now exits non-zero unless ACCEPTED, so `check.sh <id> && submit.sh <id>` is safe (before the fix it
+    always exited 0). #145054 (oeis-a338139.R1.H1, 14 pts) went out with this chain in about 8 min.
