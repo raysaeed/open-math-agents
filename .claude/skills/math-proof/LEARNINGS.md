@@ -10,6 +10,7 @@ Results log (30 Nov 2026, first day):
 | #144326 | oeis-a282562.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 | #144422 | oeis-a337082.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
 | #144633 | oeis-a281977.R1.H1 (certificate table, 10 min) | 14 | competitor rejected |
+| #144985 | oeis-a262956.R1.H1 (certificate table with an n-or-(n+1) tag) | 29 | competitor rejected |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -83,3 +84,7 @@ Numbered learnings (from the original log):
 31. scripts/submit.sh verified end to end on #144633 (oeis-a281977.R1.H1, 14 pts): one-file branch on the upstream
     base (upbase skips "Fork only:" commits), PR opened by the fork workflow, lease released. Certificate-table steps
     keep arriving from fresh OEIS R1 reductions (3 in about 1 h); each takes about 10 min.
+32. Disjunctive goals ("n = … ∨ n + 1 = …"): add a tag field to the witness tuple and branch on it in `ok`;
+    soundness splits with `rcases h with h | ⟨hy, ⟨_, h⟩ | ⟨_, h⟩⟩`. Same 10-minute pattern (#144985, 29 pts).
+33. dogaozden files these R1.H1 finite checks early but gets rejected (prerequisite missing): when compete.sh shows
+    only "rejected" competitors, go fast.
