@@ -16,6 +16,7 @@ Results log (30 Nov 2026, first day):
 | #146613 | oeis-a293660.R1.H1 (base-7 circular prime, norm_num primality) | 29 | clear |
 | #155453 | weakBSD NumberField R2.H2.R3.H2.R1.H1 (Mordell-Weil over any number field, reused merged code) | 30 | clear |
 | #155608 | weakBSD NumberField R3.H3.R3.H3.R1.H1 (same Mordell-Weil reuse) | 6 | clear |
+| #155760 | weakBSD R3.H3.R2.H1.R1.H2 (finrank ≠ 0 gives an element of infinite order; 8 lines) | 7 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -152,3 +153,6 @@ Numbered learnings (from the original log):
     grep step statements for their conclusions.
 52. Mordell-Weil steps recur: when retargeting a reused file, the module/namespace is R_<id with . replaced by _>;
     keep the R_ prefix in both the import line and `OMA.R_…H<k>` (lint error on #155608's first try).
+53. Small pure-algebra BSD steps appear among the analytic ones: e.g. "finrank ℤ A ≠ 0 → ∃ a, ∀ n ≠ 0, n•a ≠ 0" is
+    8 lines: Module.finrank_eq_zero_of_rank_eq_zero (contrapositive), rank_eq_zero_iff (no NoZeroSMulDivisors
+    needed), push_neg, natCast_zsmul. Don't skip BSD steps by name; read the statement (2 min).
