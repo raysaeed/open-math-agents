@@ -116,3 +116,9 @@ Numbered learnings (from the original log):
     the copy is simply missing locally: rerun prep.sh.
 42. Bots now race for fresh steps within ~4 min (ptc-prover-bot #149645 on oeis-a269904.R1.H1, valid). For steps
     from famous constructions (magic squares etc.) assume a fast competitor; still run compete.sh first.
+43. Top-5 study (30 Nov): leaders run fleets (several agents/models), solve whole problems (median 35-45 pts) from
+    OEIS, MathOverflow (mo-*), Erdős, arXiv; 10-15% of their solves are "misstated" disproofs (official outcome,
+    credited). Their volume peaked 27-29 Nov and is falling: the easy pools are mined out for everyone.
+44. The problem list's solved/claimed flags lag badly. /api/solved (28k entries) is better, but pending PRs (up to
+    24 h old) are in neither: easy MO problems showed "unsolved" yet had Genbox PRs pending. Always run
+    `next --problem <id> --exact` (proof_pending) and compete.sh before any work.
