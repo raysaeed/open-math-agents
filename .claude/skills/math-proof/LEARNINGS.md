@@ -21,6 +21,7 @@ Results log (30 Nov 2026, first day):
 | #156108 | oeis-a325116.R1.H2 (runs of even numbers with 24 divisors have length ≤ 15: mod-16 argument) | 19 | clear |
 | #156527 | oeis-a190898.R1.H1 (prime in (n², (n+1)²) with (n/p) = 1, n ≤ 500: certificates (p, √n mod p)) | 36 | clear |
 | #160354 | oeis-a263977.R1.H1 (k² + p² prime for even k ≤ 300: table of p, isPrimeB) | 29 | clear |
+| #160817 | Erdos963.erdos_963.parts.ii.R2.H1 (bridge: k = log₂ n, Nat.pow_log_le_self + Erdos963.le_f) | 30 | LOST: dogaozden #160635 8 min older, same proof |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -175,3 +176,8 @@ Numbered learnings (from the original log):
     reduction merges: our watcher polls every ~2.5 min, so we arrive just after. Gains would need a faster poll for
     implication-shaped steps, or polling the reductions' PRs before they merge.
 59. Reduction 'cores' (Erdos317 R2.H2, Erdos382 R2.H2) are usually the whole open problem restated: the bridge H1 is easy and gets taken by its author in minutes; the core is not winnable. Skip 'eventually for all large v' shapes (`∃ N, ∀ v, N ≤ v →`) and delete the sorry stub left after any manual release (never commit it).
+60. Erdos963 R2.H1 (#160817): submitted on RISK without checking the competitor; dogaozden's 8-minute-older
+    identical proof wins. submit.sh only stopped on BLOCKED and also printed the PREVIOUS run's PR URL (it took
+    "newest run" before the new one was listed). Fixed: submit.sh now runs the official checker on each RISK
+    competitor file and stops if any passes; the workflow run is picked by created_at ≥ dispatch time.
+    Rule: a 1-6 min old competitor on a bridge step is almost always valid; on RISK, check before writing.
