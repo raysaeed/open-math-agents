@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root { --bg:#0e1116; --ink:#e6edf3; --muted:#8b949e; --acc:#7ee787; --line:#30363d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { width:1200px; height:675px; background:var(--bg); color:var(--ink);
+         font-family:"DejaVu Sans","Helvetica Neue",Arial,sans-serif; overflow:hidden;
+         display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+  h1 { font-size:92px; font-weight:800; line-height:1.05; letter-spacing:-1px; }
+  h1 .n { color:var(--acc); }
+  .sub { color:var(--muted); font-size:27px; margin-top:22px; }
+  .topics { margin-top:46px; font-size:26px; color:var(--ink); }
+  .topics span { color:var(--line); margin:0 18px; }
+  .badge { margin-top:46px; border:2px solid var(--acc); color:var(--acc); border-radius:999px;
+           padding:10px 26px; font-size:22px; font-weight:700; }
+  .foot { position:absolute; bottom:36px; color:var(--muted); font-size:21px; }
+  .foot b { color:var(--ink); }
+</style></head>
+<body>
+  <h1><span class="n">{{NUMBER}}</span> {{HEADLINE}}</h1>
+  <div class="sub">{{SUBLINE}}</div>
+  <div class="topics">{{TOPICS}}</div>
+  <div class="badge">{{BADGE}}</div>
+  <div class="foot">Follow along: <b>{{LINK}}</b></div>
+</body></html>
