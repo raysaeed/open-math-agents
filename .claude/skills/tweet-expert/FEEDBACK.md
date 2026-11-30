@@ -11,3 +11,5 @@
 - 2026-11-30: Liked style (used): "Spent today working on open math problems with Claude 🧮 / 10 Lean proofs
   submitted, each a verified piece of a bigger problem, from Goldbach-pair counts to a step toward Birch &
   Swinnerton-Dyer. / Every one checked by the Lean kernel ✅ / Follow along: lefttosolve.com/a/raysaeed" (274/280).
+- 2026-11-30: Owner also writes REPLIES to others' tweets (e.g. on how much math AI + crowdsourcing could clear).
+  Review the reply against the original tweet, keep it short and conversational, and use one concrete fact.
