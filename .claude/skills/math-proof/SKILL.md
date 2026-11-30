@@ -10,6 +10,14 @@ This skill is the owner's working routine on top of them. **Read `LEARNINGS.md` 
 whenever something new is learned** (what worked, what wasted time, numbers). Keep it a numbered list.
 
 ## How points really work (decides everything)
+* **How a winner is chosen (read from upstream `tools/merger_loop.sh`, `merger_pick.sh`, `batch_check.sh`,
+  `merger_priority.txt`, 30 Nov):** (1) every PR gets a verdict from `check-proof.yml` (runs on the PR's push) or,
+  if that never answered, from the batch checker every 30 min, which checks the OLDEST PR of each file group first
+  and alone; (2) the merger merges accepted verdicts **oldest PR number first**; the first merge of a file wins and
+  later copies get "Not merged (an earlier proof … was merged first)". (3) Exceptions: a maintainer priority list
+  (BSD event PRs went first, hence #144206 in 1 h) that skips groups whose oldest PR is unchecked, a hold list, and
+  a redo list for verdicts that got lost. So: **oldest PR that has an accepted verdict wins**. An older PR with no
+  verdict yet ("sent") can lose to a newer accepted one if the merger reaches the file first.
 * Points come only from the **first valid proof the merger merges**. The merger goes **roughly oldest PR first**
   (across different problems, not strictly: #144206 merged 1 h after opening while our older PRs for other
   problems waited; no case seen of a newer proof beating an older one on the SAME problem, except that the
