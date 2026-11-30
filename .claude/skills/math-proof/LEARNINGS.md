@@ -14,6 +14,7 @@ Results log (30 Nov 2026, first day):
 | #145054 | oeis-a338139.R1.H1 (certificate table) | 14 | clear |
 | #145745 | oeis-a270559.R1.H1 (certificate table, signed x) | 14 | clear |
 | #146613 | oeis-a293660.R1.H1 (base-7 circular prime, norm_num primality) | 29 | clear |
+| #155453 | weakBSD NumberField R2.H2.R3.H2.R1.H1 (Mordell-Weil over any number field, reused merged code) | 30 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -143,3 +144,8 @@ Numbered learnings (from the original log):
     reduction merges (ptc-prover-bot PRs ~20 h old on oeis-a082607.R1.H1 and oeis-a225302.R1.H1). By the time the
     watcher sees a fresh reduction, its easy half is usually taken and the other half is the open core. compete.sh
     catches it; don't spend time before running it.
+51. The merged Mordell-Weil file proves `WeierstrassCurve.Affine.fg_point_of_numberField` for EVERY number field
+    ([NumberField F] [DecidableEq F]), not just ℚ. Any step "Module.Finite ℤ E.Point" (or IsAddFG) over a number
+    field = copy that file + `Module.Finite.iff_addGroup_fg.mpr WeierstrassCurve.Affine.fg_point_of_numberField`.
+    Won #155453 (30 pts) in about 5 min. Keep a list of merged general theorems (Mordell-Weil, Sha[2] finite) and
+    grep step statements for their conclusions.
