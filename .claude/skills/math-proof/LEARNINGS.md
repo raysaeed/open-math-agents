@@ -174,3 +174,4 @@ Numbered learnings (from the original log):
 58. dogaozden (Green9 R1.H1, Erdos317 R2.H1) files valid proofs of easy implication steps 1-3 min after the
     reduction merges: our watcher polls every ~2.5 min, so we arrive just after. Gains would need a faster poll for
     implication-shaped steps, or polling the reductions' PRs before they merge.
+59. Reduction 'cores' (Erdos317 R2.H2, Erdos382 R2.H2) are usually the whole open problem restated: the bridge H1 is easy and gets taken by its author in minutes; the core is not winnable. Skip 'eventually for all large v' shapes (`∃ N, ∀ v, N ≤ v →`) and delete the sorry stub left after any manual release (never commit it).
