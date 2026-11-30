@@ -188,3 +188,6 @@ Numbered learnings (from the original log):
     (dogaozden's and IgorReszczynski's rejected PRs show 0 comments), so trust the site state first; the
     "0 comments + 2 h old" rule is only a fallback when the site does not list the PR. Site step points drift
     (a263977 29 -> 14): quote the current value. Re-run this audit now and then.
+62. History check (45 steps solved 30 Nov): the winner is the oldest PR that has PASSED when the merger reaches
+    the item. Older PRs that lost were rejected (often lint, e.g. dogaozden) or never checked: Adventure-Works
+    #112112 sat in "sent" and the newer NOELOO6 #116128 won. So an old PR stuck in "sent" is not safe.
