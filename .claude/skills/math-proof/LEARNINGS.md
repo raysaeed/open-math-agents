@@ -19,6 +19,7 @@ Results log (30 Nov 2026, first day):
 | #155760 | weakBSD R3.H3.R2.H1.R1.H2 (finrank ≠ 0 gives an element of infinite order; 8 lines) | 7 | clear |
 | #155913 | oeis-a101183.R1.H1 (single digits: f(n) = 2n, k = 1; 6 lines) | 16 | clear |
 | #156108 | oeis-a325116.R1.H2 (runs of even numbers with 24 divisors have length ≤ 15: mod-16 argument) | 19 | clear |
+| #156527 | oeis-a190898.R1.H1 (prime in (n², (n+1)²) with (n/p) = 1, n ≤ 500: certificates (p, √n mod p)) | 36 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -164,3 +165,6 @@ Numbered learnings (from the original log):
 55. "Every member is ≤ K" halves are NOT always open: oeis-a325116.R1.H2 (runs ≤ 15) fell to a mod-16 argument
     (some k ≡ 8 mod 16 gives d(2k) = 5·d(odd) ≠ 24) using Nat.Coprime.card_divisors_mul; 15 lines, #156108.
     watch.py no longer auto-skips the "∀ n ∈ {…}, n ≤ K" shape; triage it by hand (2 min).
+56. Legendre-symbol certificates: (p, x) with x² ≡ n (mod p); soundness via legendreSym.eq_one_iff' (ℕ version)
+    + ZMod.natCast_eq_zero_iff (for n ≠ 0 mod p) + ZMod.natCast_eq_natCast_iff' + Nat.cast_mul; primality with the
+    verified isPrimeB (p ≤ 251001: cheap). 500 entries checked in 47 s (#156527, 36 pts).
