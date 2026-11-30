@@ -17,6 +17,7 @@ Results log (30 Nov 2026, first day):
 | #155453 | weakBSD NumberField R2.H2.R3.H2.R1.H1 (Mordell-Weil over any number field, reused merged code) | 30 | clear |
 | #155608 | weakBSD NumberField R3.H3.R3.H3.R1.H1 (same Mordell-Weil reuse) | 6 | clear |
 | #155760 | weakBSD R3.H3.R2.H1.R1.H2 (finrank ≠ 0 gives an element of infinite order; 8 lines) | 7 | clear |
+| #155913 | oeis-a101183.R1.H1 (single digits: f(n) = 2n, k = 1; 6 lines) | 16 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -156,3 +157,6 @@ Numbered learnings (from the original log):
 53. Small pure-algebra BSD steps appear among the analytic ones: e.g. "finrank ℤ A ≠ 0 → ∃ a, ∀ n ≠ 0, n•a ≠ 0" is
     8 lines: Module.finrank_eq_zero_of_rank_eq_zero (contrapositive), rank_eq_zero_iff (no NoZeroSMulDivisors
     needed), push_neg, natCast_zsmul. Don't skip BSD steps by name; read the statement (2 min).
+54. When the watcher hands you an open H2, ALWAYS check its sibling H1 with compete.sh: here the finite H1
+    (n < 10) was still CLEAR and took 6 lines (#155913, 16 pts). Watch.py marks only the first free step per
+    reduction, so siblings can be missed.
