@@ -35,7 +35,7 @@ while time.time()<deadline:
             if d.get("solved") or d.get("refuted") or d.get("blocked") or (d.get("points") or 0)<5: continue
             st=" ".join((d.get("statement") or "").split())
             # open halves: unbounded upper-bound / infinitude / "for all large n" claims
-            if re.match(r"^∀ \w+ ∈ \{.*\}, \w+ ≤ \d+$",st) or ".Infinite" in st or re.match(r"^∀ \w+ : ℕ, [1-9]\d* < \w+ →",st) and not re.search(r"→ \w+ [<≤] \d+ →",st) or "Perfect" in st or "Meromorphic" in st or "LFunction" in st or "LSeries" in st or "∫" in st or re.search(r"∃ \w+ \w+ X₀|∀ x ≥ X₀|∀ N : ℕ, ∃ n ≥ N|tateShafarevich // p •|∃ N₀ : ℕ, ∀ n ≥ N₀|Real\.pi|Ordinal|Cardinal|Tendsto|Asymptotics|IsBigO|Chebyshev|HasAnalyticContinuation|HasMeromorphicContinuation|LocallyConnectedSpace|AnalyticOnNhd|HasSum",st): continue
+            if ".Infinite" in st or re.match(r"^∀ \w+ : ℕ, [1-9]\d* < \w+ →",st) and not re.search(r"→ \w+ [<≤] \d+ →",st) or "Perfect" in st or "Meromorphic" in st or "LFunction" in st or "LSeries" in st or "∫" in st or re.search(r"∃ \w+ \w+ X₀|∀ x ≥ X₀|∀ N : ℕ, ∃ n ≥ N|tateShafarevich // p •|∃ N₀ : ℕ, ∀ n ≥ N₀|Real\.pi|Ordinal|Cardinal|Tendsto|Asymptotics|IsBigO|Chebyshev|HasAnalyticContinuation|HasMeromorphicContinuation|LocallyConnectedSpace|AnalyticOnNhd|HasSum",st): continue
             root=sid.split(".R")[0]
             rd=get("https://lefttosolve.com/api/problems/"+urllib.parse.quote(root)); time.sleep(1.5)
             if rd.get("solution") or (rd.get("problem") or {}).get("solution"): continue

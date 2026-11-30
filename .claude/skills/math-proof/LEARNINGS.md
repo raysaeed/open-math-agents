@@ -18,6 +18,7 @@ Results log (30 Nov 2026, first day):
 | #155608 | weakBSD NumberField R3.H3.R3.H3.R1.H1 (same Mordell-Weil reuse) | 6 | clear |
 | #155760 | weakBSD R3.H3.R2.H1.R1.H2 (finrank ≠ 0 gives an element of infinite order; 8 lines) | 7 | clear |
 | #155913 | oeis-a101183.R1.H1 (single digits: f(n) = 2n, k = 1; 6 lines) | 16 | clear |
+| #156108 | oeis-a325116.R1.H2 (runs of even numbers with 24 divisors have length ≤ 15: mod-16 argument) | 19 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -160,3 +161,6 @@ Numbered learnings (from the original log):
 54. When the watcher hands you an open H2, ALWAYS check its sibling H1 with compete.sh: here the finite H1
     (n < 10) was still CLEAR and took 6 lines (#155913, 16 pts). Watch.py marks only the first free step per
     reduction, so siblings can be missed.
+55. "Every member is ≤ K" halves are NOT always open: oeis-a325116.R1.H2 (runs ≤ 15) fell to a mod-16 argument
+    (some k ≡ 8 mod 16 gives d(2k) = 5·d(odd) ≠ 24) using Nat.Coprime.card_divisors_mul; 15 lines, #156108.
+    watch.py no longer auto-skips the "∀ n ∈ {…}, n ≤ K" shape; triage it by hand (2 min).
