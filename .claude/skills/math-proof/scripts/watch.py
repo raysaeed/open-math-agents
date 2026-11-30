@@ -53,5 +53,5 @@ while time.time()<deadline:
                     continue
                 print(json.dumps(dict(id=sid,pts=d.get("points"),comp=comp.splitlines()[-1],st=" ".join((d.get("statement") or "").split())),ensure_ascii=False))
                 sys.exit(0)
-    time.sleep(150)
+    time.sleep(60)
 print("no free step this window")
