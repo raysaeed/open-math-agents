@@ -19,7 +19,9 @@ for s in d.get("submissions",[]):
     rejected) echo "  #$pr @$user: rejected -> dead";;
     verdict|checking|queued|sent|merging) echo "  #$pr @$user: $st (passed or in checking) -> VALID competitor"; worst=BLOCKED;;
     *) ( cd "$PF"; timeout 120 git fetch -q --depth=1 --filter=blob:none up pull/$pr/head 2>/dev/null; git show FETCH_HEAD:proofs/$ID.lean ) > "$TMP/comp_$pr.lean" 2>/dev/null
-       if [ -s "$TMP/comp_$pr.lean" ] && [ "$ncom" = 0 ]; then echo "  #$pr @$user: no rejection comment + proof file present -> most likely passed, waiting to merge"; worst=BLOCKED
+       age=$(curl -sS -m 30 -G https://api.github.com/search/issues --data-urlencode "q=repo:$UPSTREAM is:pr $pr" | python3 -I -c 'import json,sys,datetime as dt;d=json.load(sys.stdin);it=[i for i in d.get("items",[]) if i["number"]==int(sys.argv[1])];print(int((dt.datetime.now(dt.UTC)-dt.datetime.fromisoformat(it[0]["created_at"].replace("Z","+00:00"))).total_seconds()//60) if it else 9999)' "$pr")
+       if [ -s "$TMP/comp_$pr.lean" ] && [ "$ncom" = 0 ] && [ "${age:-0}" -ge 120 ]; then echo "  #$pr @$user: ${age} min old, no rejection comment + proof file -> most likely passed, waiting to merge"; worst=BLOCKED
+       elif [ -s "$TMP/comp_$pr.lean" ] && [ "$ncom" = 0 ]; then echo "  #$pr @$user: only ${age} min old (not checked yet?); file at $TMP/comp_$pr.lean -> run a local check on it"; [ $worst = CLEAR ] && worst=RISK
        elif [ -s "$TMP/comp_$pr.lean" ]; then echo "  #$pr @$user: $ncom comment(s), state unknown; file at $TMP/comp_$pr.lean (run a local check on it)"; [ $worst = CLEAR ] && worst=RISK
        else echo "  #$pr @$user: unknown to site; no proof file -> likely not a proof"; fi;;
   esac

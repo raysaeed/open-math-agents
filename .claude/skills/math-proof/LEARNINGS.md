@@ -103,3 +103,11 @@ Numbered learnings (from the original log):
 37. Digits: pin `Nat.digits b n = L` via `Nat.digits_ofDigits b (by norm_num) L (by decide) (by decide)` after
     rewriting n = ofDigits b L. "∀ k, … rotate k": `rw [← List.rotate_mod, L_len]`, generalize k % len, interval_cases.
 38. After `interval_cases j`, indent the case bullets one level deeper than the enclosing bullet.
+39. Mordell-Weil over ℚ is merged (proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H1.lean:
+    `Module.Finite.iff_addGroup_fg.mpr WeierstrassCurve.Affine.fg_point_of_numberField`). With it, "P divisible by all
+    2^n implies P torsion" is 30 lines: Module.Free.chooseBasis on M ⧸ torsion ℤ M (free by instance), coordinates
+    divisible by every 2^n are 0 (Int.natAbs_le_of_dvd_ne_zero + Nat.lt_two_pow_self), mem_torsion_iff, then
+    isOfFinAddOrder_iff_nsmul_eq_zero. Accepted first try, but a competitor (#146685, valid) filed ~10 min after
+    the step appeared: lost. For BSD/Mordell-Weil steps, speed is everything.
+40. compete.sh: a competing PR with 0 comments counts as "most likely passed" only if it is at least 2 h old; a
+    newer one may not be checked yet, so it gives RISK: run our checker on the fetched file before deciding.
