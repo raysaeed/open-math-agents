@@ -111,3 +111,8 @@ Numbered learnings (from the original log):
     the step appeared: lost. For BSD/Mordell-Weil steps, speed is everything.
 40. compete.sh: a competing PR with 0 comments counts as "most likely passed" only if it is at least 2 h old; a
     newer one may not be checked yet, so it gives RISK: run our checker on the fetched file before deciding.
+41. prep.sh downloads occasionally fail silently (raw.githubusercontent hiccup after many API calls); it now retries
+    3 times and warns. If a local check says "a step needs its reduction merged first" but the file is upstream,
+    the copy is simply missing locally: rerun prep.sh.
+42. Bots now race for fresh steps within ~4 min (ptc-prover-bot #149645 on oeis-a269904.R1.H1, valid). For steps
+    from famous constructions (magic squares etc.) assume a fast competitor; still run compete.sh first.
