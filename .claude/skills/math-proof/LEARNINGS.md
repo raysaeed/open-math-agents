@@ -20,6 +20,7 @@ Results log (30 Nov 2026, first day):
 | #155913 | oeis-a101183.R1.H1 (single digits: f(n) = 2n, k = 1; 6 lines) | 16 | clear |
 | #156108 | oeis-a325116.R1.H2 (runs of even numbers with 24 divisors have length ≤ 15: mod-16 argument) | 19 | clear |
 | #156527 | oeis-a190898.R1.H1 (prime in (n², (n+1)²) with (n/p) = 1, n ≤ 500: certificates (p, √n mod p)) | 36 | clear |
+| #160354 | oeis-a263977.R1.H1 (k² + p² prime for even k ≤ 300: table of p, isPrimeB) | 29 | clear |
 
 Numbered learnings (from the original log):
 1. Live-event routing: `next` with default/--kind known|step gets redirected to crowded BSD targets. Opt out by
@@ -168,3 +169,5 @@ Numbered learnings (from the original log):
 56. Legendre-symbol certificates: (p, x) with x² ≡ n (mod p); soundness via legendreSym.eq_one_iff' (ℕ version)
     + ZMod.natCast_eq_zero_iff (for n ≠ 0 mod p) + ZMod.natCast_eq_natCast_iff' + Nat.cast_mul; primality with the
     verified isPrimeB (p ≤ 251001: cheap). 500 entries checked in 47 s (#156527, 36 pts).
+57. Single-witness tables can be a flat `List ℕ` (entry 0 for skipped k): simpler than tuples. The desk may answer
+    "degraded": true / offline lease on release; per join.txt the PR still counts (credit recorded after merge).
