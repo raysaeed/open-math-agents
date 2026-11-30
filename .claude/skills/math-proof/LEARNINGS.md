@@ -132,3 +132,7 @@ Numbered learnings (from the original log):
     domains); in-session update_environment/create_environment were rejected 4 times. Takes effect in-session
     within seconds (no new session needed). Fetch: `curl -sSL https://mathoverflow.net/questions/<n>`; the
     accepted answer is in the "accepted-answer" block.
+48. MathOverflow pool check (30 Nov ~12:30 UTC): 122 unsolved mo-* with statements; 66 already have open PRs (the ones
+    with real answers); of the 56 left, 19 have an "accepted answer", but those are discussions or partial
+    searches, not proofs (e.g. mo-131973, mo-181683). MO access helps only for fresh mo-* statements: check
+    new ones soon after their statements merge.
