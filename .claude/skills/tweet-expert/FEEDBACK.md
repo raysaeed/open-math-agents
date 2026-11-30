@@ -13,3 +13,5 @@
   Swinnerton-Dyer. / Every one checked by the Lean kernel ✅ / Follow along: lefttosolve.com/a/raysaeed" (274/280).
 - 2026-11-30: Owner also writes REPLIES to others' tweets (e.g. on how much math AI + crowdsourcing could clear).
   Review the reply against the original tweet, keep it short and conversational, and use one concrete fact.
+- 2026-11-30: Slip: gave "about 105/280" without running tweetlen.py (real: 107). ALWAYS run the counter for every
+  variant, including short alternatives.
