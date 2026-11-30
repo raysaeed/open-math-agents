@@ -128,3 +128,7 @@ Numbered learnings (from the original log):
 46. Wide slip scan: generate `¬ main` tests at n = 0..3 with `decide` for every unsolved computable "∀ n : ℕ"
     statement; run with xargs -P 3 and nice (leave one core for proofs); a hit only counts when the statement
     itself compiles and the test block has no error (rc 0/1, not a 124 timeout).
+47. mathoverflow.net WORKS once the owner adds it in the environment settings UI (Edit, Network access, Allowed
+    domains); in-session update_environment/create_environment were rejected 4 times. Takes effect in-session
+    within seconds (no new session needed). Fetch: `curl -sSL https://mathoverflow.net/questions/<n>`; the
+    accepted answer is in the "accepted-answer" block.
