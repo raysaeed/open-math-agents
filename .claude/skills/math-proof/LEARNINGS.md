@@ -181,3 +181,10 @@ Numbered learnings (from the original log):
     "newest run" before the new one was listed). Fixed: submit.sh now runs the official checker on each RISK
     competitor file and stops if any passes; the workflow run is picked by created_at ≥ dispatch time.
     Rule: a 1-6 min old competitor on a bridge step is almost always valid; on RISK, check before writing.
+61. Audit (30 Nov 17:00 UTC) of all our pending PRs with compete.sh: 13 are the oldest live proof (186 pts at
+    current site values), 3 are lost to older valid PRs (#141522 a229110, #143589 A262781, both filed before
+    compete.sh existed; #160817 Erdos963), 2 are stuck in site state "sent" for hours (#146613, #155760) although
+    a competitor 13 s newer already has a verdict: cause unknown. Rejections do NOT always post a comment
+    (dogaozden's and IgorReszczynski's rejected PRs show 0 comments), so trust the site state first; the
+    "0 comments + 2 h old" rule is only a fallback when the site does not list the PR. Site step points drift
+    (a263977 29 -> 14): quote the current value. Re-run this audit now and then.
