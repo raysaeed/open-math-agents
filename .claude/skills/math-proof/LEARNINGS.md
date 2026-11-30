@@ -136,3 +136,6 @@ Numbered learnings (from the original log):
     with real answers); of the 56 left, 19 have an "accepted answer", but those are discussions or partial
     searches, not proofs (e.g. mo-131973, mo-181683). MO access helps only for fresh mo-* statements: check
     new ones soon after their statements merge.
+49. Wide slip scan done (30 Nov): 1,763 more unsolved computable "∀ n : ℕ" statements, n = 0..3 via decide: 0 hits,
+    0 timeouts. With the first 264 (2 hits, both already claimed), small-n misstatements are mined out. Future
+    misstatement hunting needs deeper checks (larger n, edge cases in other binders), not this cheap scan.
