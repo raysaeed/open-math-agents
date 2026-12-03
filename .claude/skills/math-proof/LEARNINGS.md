@@ -201,3 +201,10 @@ Numbered learnings (from the original log):
 64. a309121 lost: our first PR attempt (18:20) failed (uncommitted script blocked the branch, then GitHub 500/502
     outage); faddat filed a valid PR at 18:32 while we retried. A 12-minute delay costs the step. During a GitHub
     outage, keep retrying at short intervals (1 min), and run compete.sh before each retry.
+65. RULE CHANGE (join.txt, seen 3 Dec): "A step's points are paid once its tree closes: every hypothesis of its
+    reduction proved, and so on up to the original problem. Until then they are held (shown as 0)". Our a335250.R1.H1
+    merged 3 Dec with 0 points (209 of 229 steps credited that day show 0). Most of our steps were the bounded half
+    (n ≤ 300) of a split whose other half is the open tail (∀ n > 300): those trees never close, so they never pay.
+    New triage rule: before proving a step, check that every sibling Hk (and every ancestor's siblings) is solved or
+    clearly provable; prefer the LAST open hypothesis of a tree (it closes the tree and pays everyone, e.g.
+    a325116.R1.H2 with H1 already solved). Skip "peel off the easy half" steps whose sibling is an open tail.
